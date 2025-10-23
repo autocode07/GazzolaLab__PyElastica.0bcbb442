@@ -187,14 +187,3 @@ class _Constraint:
             if director_indices
             else []
         )
-        try:
-            return self._bc_cls(*positions, *directors, *self._args, **self._kwargs)
-        except (TypeError, IndexError):
-            raise TypeError(
-                "Unable to construct boundary condition class. Note that:\n"
-                "1. Any rod properties needed should be placed first\n"
-                "in the boundary_condition __init__ like so (pos_one, pos_two, <other_args>)\n"
-                "2. Number of requested position and directors such as (1, 2) should match\n"
-                "the __init__ method. eg MyBC.__init__(pos_one, director_one, director_two)\n"
-                "should have the `using` call as .using(MyBC, positions=(1,), directors=(1,-1))\n"
-            )
