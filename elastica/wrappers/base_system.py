@@ -136,11 +136,26 @@ class BaseSystemCollection(MutableSequence):
         # The code is difficult to debug, because the behavior is un-interpretable except during run-time.
         # We need a lot more documentation on this part: clear explanation and reasoning.
         def get_methods_from_feature_classes(method_name: str):
-            methods = [
-                [v for (k, v) in cls.__dict__.items() if k.endswith(method_name)]
-                for cls in self.__class__.__bases__
-            ]
-            return list(chain.from_iterable(methods))
+            """TODO: Implement this function"""
+            methods = []
+    
+            # Iterate through all attributes of self to find feature objects
+            for attr_name in dir(self):
+                # Skip private attributes and methods that belong to the base class
+                if attr_name.startswith('_') or attr_name in ['allowed_sys_types']:
+                    continue
+            
+                attr = getattr(self, attr_name)
+        
+                # Skip if it's a method, property, or basic type
+                if callable(attr) or isinstance(attr, (list, tuple, dict, str, int, float, bool)):
+                    continue
+            
+                # Check if this attribute has the requested method
+                if hasattr(attr, method_name) and callable(getattr(attr, method_name)):
+                    methods.append(getattr(attr, method_name))
+    
+            return methods
 
         self._features = get_methods_from_feature_classes("__call__")
 
